@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.jensh.dtcregistryfix.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["MoonlightAutoFinderRegistrarMixin", "ServerConfigurationPacketListenerMixin"],
+  "mixins": ["MoonlightAutoFinderRegistrarMixin", "StructuralRegistryDetectorMixin", "ServerConfigurationPacketListenerMixin"],
   "client": ["PendingRestartScreenMixin"],
   "injectors": { "defaultRequire": 1 }
 }

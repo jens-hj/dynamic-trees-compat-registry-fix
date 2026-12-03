@@ -8,6 +8,8 @@ It also ensures the server's generated tree pack reaches the client **before reg
 
 **If asked to restart after pack synchronization, fully quit and relaunch Minecraft, then reconnect.** This lets Minecraft register the updated trees during startup.
 
+It stops the restart prompt from returning after every server restart. Mods such as Every Compat build leaf variants from the original mod's own generated leaves; tree detection could then pick one of those, so each generated pack differed from the last and clients were asked to restart although nothing had changed. Detection now ignores those derived leaves.
+
 The restart prompt's title and explanation stay sharp and readable, with the background blur preserved.
 
 ### Requirements

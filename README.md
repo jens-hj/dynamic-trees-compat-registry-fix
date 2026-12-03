@@ -14,6 +14,8 @@ Install this addon alongside Dynamic Trees Compat 2.3 on **both client and serve
 
 If joining reports that the server pack was synchronized, fully quit and relaunch Minecraft, then reconnect. Returning to the multiplayer screen is insufficient because block and item registration happens at startup.
 
+DTC's structural detector also accepted leaves that other mods derive from DTC's own generated leaves (Every Compat's `everycomp:ch/dynamictreescompat/...`). Each generated pack then fed the next detection, the pack fingerprint changed on every server restart, and clients were told to restart with no real change. The addon excludes block paths under `dynamictreescompat/` from foliage detection, so the pack reaches a fixed point.
+
 The addon also corrects DTC's restart-screen render order on the client, keeping its title and explanation sharp while retaining the blurred background and original buttons.
 
 Back up existing worlds before installation. If a world already contains furniture generated only by the old cached registration path, those entries may disappear with the corrected registry. Test a copy first; this addon does not migrate such blocks or items.
