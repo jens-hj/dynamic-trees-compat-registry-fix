@@ -1,5 +1,15 @@
 # Validation
 
+## 0.1.3: stable generated pack
+
+Incident: the Engineering LAN server staged a different pack on nearly every restart (fingerprints cycled `bad1a1bc…` → `63abdd5d…` → `8f810a39…` → `f13767a3…`), each time rewriting 26 files. Diffing two consecutive packs shows only the eleven `everycomp:ch_shroomcraft_*_purple_shroomwood` trees changing, and only in their leaves, e.g. `…/ch/dynamictreescompat/orange_white_flower_golden_apple_purple_slime_leaves_leaves_leaves` → `…/cherry_orange_white_flower_golden_apple_purple_slime_leaves_leaves_leaves_leaves`.
+
+`StructuralRegistryDetector.findBest` keeps the first best-scoring leaves block in registry (hash) order. Replaying its scoring over the client registry snapshot for `ch_shroomcraft_bundled_purple_shroomwood` gives 22 leaves tied at the top score of 8: 11 real `everycomp:ch/forgeweave/*_purple_slime_leaves` and 11 `everycomp:ch/dynamictreescompat/*` variants that Every Compat derives from the previously generated pack. Picking a derived one changes the next pack's derived names, which changes the tie again.
+
+Isolated, muted production client under Xvfb with the current Engineering mod set, the server's authoritative pack `8f810a39a566993e88c0a89f` and no generation cache: loads and exits normally with the new mixin applied (`require = 1`), detects 489 candidates identical to the live 0.1.2 client's cache, and keeps 394 active trees. Build, testmod compilation and the release preview pass.
+
+Not reproduced in isolation: the dedicated-server loop itself (no current server fixture). Confirm on the live server by checking that the `active pack` fingerprint in the startup log stops changing after two restarts.
+
 ## 0.1.2: readable restart prompt
 
 Build, testmod compilation, and the non-publishing release preview pass. An isolated, muted production client under Xvfb opened DTC's original `PendingRestartScreen` using the test auditor's `restart-screen` mode. After 40 ticks it saved `build/audit/client/screenshots/restart-screen.png` and exited normally. Visual inspection confirms sharp title, wrapped explanation, and both original buttons over the blurred panorama.
