@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Fix the server producing a slightly different tree pack on every restart, which made clients download it and restart Minecraft even though no mods had changed. Tree detection no longer picks leaf variants that other mods derive from Dynamic Trees Compat's own generated leaves.
+- After updating both sides, expect the restart prompt up to two more times while the server settles on its final pack. After that it only appears when the modpack's trees really change.
+
 ## 0.1.2
 
 - Keep the restart prompt's title and explanation sharp instead of blurring them into the background.
