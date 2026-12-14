@@ -18,6 +18,8 @@ DTC's structural detector also accepted leaves that other mods derive from DTC's
 
 The addon also corrects DTC's restart-screen render order on the client, keeping its title and explanation sharp while retaining the blurred background and original buttons.
 
+World generation no longer fails with data packs that place features far from the chunk being generated (Still Life's wide patches, for example). DTC records the biome at each feature's origin for its tree report; outside the generation region that lookup threw and the chunk never finished. The addon lets such a feature go without a recorded biome, as vanilla lets it go without placing blocks.
+
 Back up existing worlds before installation. If a world already contains furniture generated only by the old cached registration path, those entries may disappear with the corrected registry. Test a copy first; this addon does not migrate such blocks or items.
 
 ## Development
