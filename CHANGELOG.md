@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Fix chunks failing to generate ("Failed to load chunk", then a frozen world) with data packs that scatter features widely, such as Still Life. Dynamic Trees Compat looked up the biome of every feature before placing it, including ones outside the area being generated.
+
 ## 0.1.3
 
 - Fix the server producing a slightly different tree pack on every restart, which made clients download it and restart Minecraft even though no mods had changed. Tree detection no longer picks leaf variants that other mods derive from Dynamic Trees Compat's own generated leaves.
